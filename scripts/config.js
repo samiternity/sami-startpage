@@ -31,15 +31,6 @@ export const DEFAULT_SHORTCUTS = [
     row: 1 
   },
   { 
-    id: 'ytmusic', 
-    title: 'YouTube Music', 
-    url: 'https://music.youtube.com', 
-    color: '#FF0000', 
-    gradient: ['#ff1744', '#ff5252'], 
-    icon: 'ytmusic', 
-    row: 1 
-  },
-  { 
     id: 'linkedin', 
     title: 'LinkedIn', 
     url: 'https://linkedin.com', 
@@ -121,6 +112,15 @@ export const DEFAULT_SHORTCUTS = [
     gradient: ['#20b8cd', '#3b82f6'], 
     icon: 'perplexity', 
     row: 2 
+  },
+  { 
+    id: 'skills', 
+    title: 'skills.sh', 
+    url: 'https://skills.sh', 
+    color: '#ffffff', 
+    gradient: ['#ffffff', '#94a3b8'], 
+    icon: 'skills', 
+    row: 2 
   }
 ];
 
@@ -132,8 +132,14 @@ export function getShortcuts() {
     if (!Array.isArray(parsed) || parsed.length === 0) return DEFAULT_SHORTCUTS;
     let modified = false;
 
+    // Remove deprecated YouTube Music shortcut if cached
+    const shortcuts = parsed.filter(s => s.id !== 'ytmusic');
+    if (shortcuts.length !== parsed.length) {
+      modified = true;
+    }
+
     // Auto-migrate LMS+ URL & styling if cached
-    const lmsItem = parsed.find(s => s.id === 'lms');
+    const lmsItem = shortcuts.find(s => s.id === 'lms');
     if (lmsItem && lmsItem.url !== 'https://lmsplus.xyz/lms/monitor') {
       lmsItem.url = 'https://lmsplus.xyz/lms/monitor';
       lmsItem.color = '#d4af37';
@@ -142,34 +148,38 @@ export function getShortcuts() {
     }
 
     // Auto-migrate GitHub shortcut if missing in cached storage
-    if (!parsed.some(s => s.id === 'github')) {
-      const githubItem = {
-        id: 'github',
-        title: 'GitHub',
-        url: 'https://github.com',
-        color: '#ffffff',
-        gradient: ['#ffffff', '#8b949e'],
-        icon: 'github',
-        row: 1
-      };
-      const linkedinIdx = parsed.findIndex(s => s.id === 'linkedin');
+    if (!shortcuts.some(s => s.id === 'github')) {
+      const githubItem = { ...DEFAULT_SHORTCUTS.find(s => s.id === 'github') };
+      const linkedinIdx = shortcuts.findIndex(s => s.id === 'linkedin');
       if (linkedinIdx !== -1) {
-        parsed.splice(linkedinIdx + 1, 0, githubItem);
+        shortcuts.splice(linkedinIdx + 1, 0, githubItem);
       } else {
-        const lmsIdx = parsed.findIndex(s => s.id === 'lms');
+        const lmsIdx = shortcuts.findIndex(s => s.id === 'lms');
         if (lmsIdx !== -1) {
-          parsed.splice(lmsIdx, 0, githubItem);
+          shortcuts.splice(lmsIdx, 0, githubItem);
         } else {
-          parsed.push(githubItem);
+          shortcuts.push(githubItem);
         }
       }
       modified = true;
     }
 
-    if (modified) {
-      saveShortcuts(parsed);
+    // Auto-migrate skills.sh shortcut after Perplexity if missing in cached storage
+    if (!shortcuts.some(s => s.id === 'skills')) {
+      const skillsItem = { ...DEFAULT_SHORTCUTS.find(s => s.id === 'skills') };
+      const perplexityIdx = shortcuts.findIndex(s => s.id === 'perplexity');
+      if (perplexityIdx !== -1) {
+        shortcuts.splice(perplexityIdx + 1, 0, skillsItem);
+      } else {
+        shortcuts.push(skillsItem);
+      }
+      modified = true;
     }
-    return parsed;
+
+    if (modified) {
+      saveShortcuts(shortcuts);
+    }
+    return shortcuts;
   } catch {
     return DEFAULT_SHORTCUTS;
   }

@@ -1,6 +1,17 @@
 // Deep module: Theme system and toolbar controller
 const THEME_STORAGE_KEY = 'aura_startpage_theme';
 
+const NAVY_VARS = {
+  '--bg-radial-1': '#10182b',
+  '--bg-radial-2': '#0b101c',
+  '--bg-radial-3': '#070a12',
+  '--tile-bg': 'linear-gradient(180deg, rgba(14, 22, 40, 0.75) 0%, rgba(10, 16, 30, 0.75) 100%)',
+  '--tile-border': 'rgba(30, 58, 102, 0.75)',
+  '--tile-bevel': 'rgba(255, 255, 255, 0.05)',
+  '--toolbar-bg': 'rgba(13, 20, 36, 0.85)',
+  '--toolbar-border': 'rgba(30, 58, 102, 0.75)'
+};
+
 export const THEMES = [
   {
     id: 'midnight',
@@ -8,16 +19,7 @@ export const THEMES = [
     desc: 'Classic NightTab dark aesthetic',
     dotColor: '#3b82f6',
     iconMode: 'monochrome',
-    vars: {
-      '--bg-radial-1': '#10182b',
-      '--bg-radial-2': '#0b101c',
-      '--bg-radial-3': '#070a12',
-      '--tile-bg': 'linear-gradient(180deg, rgba(14, 22, 40, 0.75) 0%, rgba(10, 16, 30, 0.75) 100%)',
-      '--tile-border': 'rgba(30, 58, 102, 0.75)',
-      '--tile-bevel': 'rgba(255, 255, 255, 0.05)',
-      '--toolbar-bg': 'rgba(13, 20, 36, 0.85)',
-      '--toolbar-border': 'rgba(30, 58, 102, 0.75)'
-    }
+    vars: NAVY_VARS
   },
   {
     id: 'prism-gradients',
@@ -42,16 +44,15 @@ export const THEMES = [
     desc: 'Original navy · Signature brand icon colors',
     dotColor: '#38bdf8',
     iconMode: 'brand-colors',
-    vars: {
-      '--bg-radial-1': '#10182b',
-      '--bg-radial-2': '#0b101c',
-      '--bg-radial-3': '#070a12',
-      '--tile-bg': 'linear-gradient(180deg, rgba(14, 22, 40, 0.75) 0%, rgba(10, 16, 30, 0.75) 100%)',
-      '--tile-border': 'rgba(30, 58, 102, 0.75)',
-      '--tile-bevel': 'rgba(255, 255, 255, 0.05)',
-      '--toolbar-bg': 'rgba(13, 20, 36, 0.85)',
-      '--toolbar-border': 'rgba(30, 58, 102, 0.75)'
-    }
+    vars: NAVY_VARS
+  },
+  {
+    id: 'navy-prism',
+    name: 'Navy Prism',
+    desc: 'Original navy · Prism gradient icons',
+    dotColor: '#a855f7',
+    iconMode: 'gradient',
+    vars: NAVY_VARS
   }
 ];
 

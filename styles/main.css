@@ -259,7 +259,6 @@ body {
 [data-icon-mode="gradient"] .tile[data-id="x"] svg path { fill: url(#grad-x); }
 [data-icon-mode="gradient"] .tile[data-id="instagram"] svg path { fill: url(#grad-instagram); }
 [data-icon-mode="gradient"] .tile[data-id="youtube"] svg path { fill: url(#grad-youtube); }
-[data-icon-mode="gradient"] .tile[data-id="ytmusic"] svg path { fill: url(#grad-ytmusic); }
 [data-icon-mode="gradient"] .tile[data-id="linkedin"] svg path { fill: url(#grad-linkedin); }
 [data-icon-mode="gradient"] .tile[data-id="github"] svg path { fill: url(#grad-github); }
 [data-icon-mode="gradient"] .tile[data-id="lms"] .lms-anchor-body { fill: #ffffff; }
@@ -270,6 +269,7 @@ body {
 [data-icon-mode="gradient"] .tile[data-id="notebooklm"] svg path { fill: url(#grad-notebooklm); }
 [data-icon-mode="gradient"] .tile[data-id="claude"] svg path { fill: url(#grad-claude); }
 [data-icon-mode="gradient"] .tile[data-id="perplexity"] svg path { fill: url(#grad-perplexity); }
+[data-icon-mode="gradient"] .tile[data-id="skills"] svg path { fill: url(#grad-skills); }
 
 /* In gradient modes, boost icon bloom on hover */
 [data-icon-mode="gradient"] .tile:hover .tile-icon {
