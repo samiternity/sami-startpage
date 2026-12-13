@@ -57,6 +57,24 @@ export const DEFAULT_SHORTCUTS = [
     icon: 'anchor', 
     row: 1 
   },
+  { 
+    id: 'gmail', 
+    title: 'Gmail', 
+    url: 'https://mail.google.com', 
+    color: '#EA4335', 
+    gradient: ['#4285F4', '#EA4335', '#FBBC05', '#34A853'], 
+    icon: 'gmail', 
+    row: 1 
+  },
+  { 
+    id: 'outlook', 
+    title: 'Outlook', 
+    url: 'https://outlook.live.com', 
+    color: '#0078D4', 
+    gradient: ['#0364b8', '#28a8ea'], 
+    icon: 'outlook', 
+    row: 1 
+  },
 
   // Row 2: AI Tools
   { 
@@ -174,6 +192,26 @@ export function getShortcuts() {
         shortcuts.push(skillsItem);
       }
       modified = true;
+    }
+
+    // Auto-migrate Gmail and Outlook shortcuts in Row 1 if missing in cached storage
+    for (const mailId of ['gmail', 'outlook']) {
+      if (!shortcuts.some(s => s.id === mailId)) {
+        const mailItem = { ...DEFAULT_SHORTCUTS.find(s => s.id === mailId) };
+        const insertAfterId = mailId === 'outlook' ? 'gmail' : 'lms';
+        const anchorIdx = shortcuts.findIndex(s => s.id === insertAfterId);
+        if (anchorIdx !== -1) {
+          shortcuts.splice(anchorIdx + 1, 0, mailItem);
+        } else {
+          const firstRow2Idx = shortcuts.findIndex(s => s.row === 2);
+          if (firstRow2Idx !== -1) {
+            shortcuts.splice(firstRow2Idx, 0, mailItem);
+          } else {
+            shortcuts.push(mailItem);
+          }
+        }
+        modified = true;
+      }
     }
 
     if (modified) {

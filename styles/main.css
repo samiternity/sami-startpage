@@ -8,9 +8,9 @@
   --tile-bevel: rgba(255, 255, 255, 0.05);
   --icon-color: #ffffff;
   --tile-radius: clamp(6px, 0.7vw, 8px);
-  --tile-size: clamp(74px, min(10.8vw, 18vh), 132px);
-  --grid-gap: clamp(10px, 1.6vw, 22px);
-  --icon-size: clamp(28px, 3.8vw, 46px);
+  --tile-size: clamp(64px, min(9.5vw, 18vh), 132px);
+  --grid-gap: clamp(8px, 1.5vw, 22px);
+  --icon-size: clamp(24px, 3.4vw, 46px);
   --toolbar-bg: rgba(13, 20, 36, 0.85);
   --toolbar-border: rgba(30, 58, 102, 0.75);
   --ease-spring: cubic-bezier(0.2, 0.85, 0.32, 1.2);
@@ -114,13 +114,13 @@ body {
   align-items: center;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 680px) {
   .grid-row {
     flex-wrap: nowrap;
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 679px) {
   .grid-row {
     max-width: calc(4 * var(--tile-size) + 3 * var(--grid-gap));
   }
@@ -235,6 +235,11 @@ body {
    Icon Presentation Modes (Monochrome / Brand Colors / Gradients)
    ============================================================ */
 
+/* Gmail toggles between crisp monochrome M and authentic multi-color M */
+.tile[data-id="gmail"] .gmail-multi { display: none; }
+[data-icon-mode="gradient"] .tile[data-id="gmail"] .gmail-mono { display: none; }
+[data-icon-mode="gradient"] .tile[data-id="gmail"] .gmail-multi { display: block; }
+
 /* 1. Monochrome Mode: LMS anchor renders uniform solid white */
 [data-icon-mode="monochrome"] .tile[data-id="lms"] .lms-anchor-body,
 [data-icon-mode="monochrome"] .tile[data-id="lms"] .lms-anchor-gold {
@@ -263,6 +268,7 @@ body {
 [data-icon-mode="gradient"] .tile[data-id="github"] svg path { fill: url(#grad-github); }
 [data-icon-mode="gradient"] .tile[data-id="lms"] .lms-anchor-body { fill: #ffffff; }
 [data-icon-mode="gradient"] .tile[data-id="lms"] .lms-anchor-gold { fill: url(#grad-lms); }
+[data-icon-mode="gradient"] .tile[data-id="outlook"] svg path { fill: url(#grad-outlook); }
 [data-icon-mode="gradient"] .tile[data-id="grok"] svg path { fill: url(#grad-grok); }
 [data-icon-mode="gradient"] .tile[data-id="gemini"] svg path { fill: url(#grad-gemini); }
 [data-icon-mode="gradient"] .tile[data-id="chatgpt"] svg path { fill: url(#grad-chatgpt); }
