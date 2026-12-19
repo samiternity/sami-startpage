@@ -235,10 +235,15 @@ body {
    Icon Presentation Modes (Monochrome / Brand Colors / Gradients)
    ============================================================ */
 
-/* Gmail toggles between crisp monochrome M and authentic multi-color M */
-.tile[data-id="gmail"] .gmail-multi { display: none; }
-[data-icon-mode="gradient"] .tile[data-id="gmail"] .gmail-mono { display: none; }
-[data-icon-mode="gradient"] .tile[data-id="gmail"] .gmail-multi { display: block; }
+/* Multi-variant SVG switching (monochrome / signature brand-colors / prism gradient) */
+.tile .icon-signature,
+.tile .icon-prism { display: none; }
+
+[data-icon-mode="brand-colors"] .tile .icon-mono:not(.icon-signature-show) { display: none; }
+[data-icon-mode="brand-colors"] .tile .icon-signature { display: block; }
+
+[data-icon-mode="gradient"] .tile .icon-mono { display: none; }
+[data-icon-mode="gradient"] .tile .icon-prism { display: block; }
 
 /* 1. Monochrome Mode: LMS anchor renders uniform solid white */
 [data-icon-mode="monochrome"] .tile[data-id="lms"] .lms-anchor-body,
@@ -260,17 +265,15 @@ body {
   filter: drop-shadow(0 0 14px var(--brand-color));
 }
 
-/* 3. Brand Gradient Mode (Prism Theme) */
+/* 3. Brand Gradient Mode (Prism Themes) */
 [data-icon-mode="gradient"] .tile[data-id="x"] svg path { fill: url(#grad-x); }
 [data-icon-mode="gradient"] .tile[data-id="instagram"] svg path { fill: url(#grad-instagram); }
-[data-icon-mode="gradient"] .tile[data-id="youtube"] svg path { fill: url(#grad-youtube); }
+[data-icon-mode="gradient"] .tile[data-id="youtube"] .yt-pill { fill: url(#grad-youtube); }
 [data-icon-mode="gradient"] .tile[data-id="linkedin"] svg path { fill: url(#grad-linkedin); }
 [data-icon-mode="gradient"] .tile[data-id="github"] svg path { fill: url(#grad-github); }
 [data-icon-mode="gradient"] .tile[data-id="lms"] .lms-anchor-body { fill: #ffffff; }
 [data-icon-mode="gradient"] .tile[data-id="lms"] .lms-anchor-gold { fill: url(#grad-lms); }
-[data-icon-mode="gradient"] .tile[data-id="outlook"] svg path { fill: url(#grad-outlook); }
 [data-icon-mode="gradient"] .tile[data-id="grok"] svg path { fill: url(#grad-grok); }
-[data-icon-mode="gradient"] .tile[data-id="gemini"] svg path { fill: url(#grad-gemini); }
 [data-icon-mode="gradient"] .tile[data-id="chatgpt"] svg path { fill: url(#grad-chatgpt); }
 [data-icon-mode="gradient"] .tile[data-id="notebooklm"] svg path { fill: url(#grad-notebooklm); }
 [data-icon-mode="gradient"] .tile[data-id="claude"] svg path { fill: url(#grad-claude); }
