@@ -4,9 +4,19 @@ Personal custom start page for my Brave browser profile. This repository is stri
 
 It replaces NightTab with a local unpacked extension. Shows my daily bookmarks in a responsive grid with SVG icons and a small theme switcher in the bottom-right corner.
 
-### Preview
+### Themes & Previews
 
+#### Navy Prism
+![Navy Prism](images/navy-prism.png)
+
+#### Navy Signature
 ![Navy Signature](images/navy-signature.png)
+
+#### Midnight Navy
+![Midnight Navy](images/midnight-navy.png)
+
+#### Prism Gradients
+![Prism Gradients](images/prism-gradients.png)
 
 ### Setup
 
